@@ -1,0 +1,70 @@
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    int choice;
+    char buffer[200], c;
+
+    while (1) {
+        printf("\n======= FILE MENU =======");
+        printf("\n1. Write to file");
+        printf("\n2. Read file (line by line)");
+        printf("\n3. Show file (character by character)");
+        printf("\n4. Exit");
+        printf("\nEnter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+
+        case 1:
+            fp = fopen("data.txt", "w");
+            if (!fp) {
+                printf("Error opening file!\n");
+                break;
+            }
+            printf("Enter text: ");
+            getchar();          // Remove leftover newline
+            fgets(buffer, sizeof(buffer), stdin);
+            fprintf(fp, "%s", buffer);
+            fclose(fp);
+            printf("Written successfully.\n");
+            break;
+
+        case 2:
+            fp = fopen("data.txt", "r");
+            if (!fp) {
+                printf("File not found!\n");
+                break;
+            }
+            printf("\n--- Reading line by line ---\n");
+            while (fgets(buffer, sizeof(buffer), fp)) {
+                printf("%s", buffer);
+            }
+            fclose(fp);
+            break;
+
+        case 3:
+            fp = fopen("data.txt", "r");
+            if (!fp) {
+                printf("File not found!\n");
+                break;
+            }
+            printf("\n--- Reading character by character ---\n");
+            while ((c = fgetc(fp)) != EOF) {
+                putchar(c);
+            }
+            fclose(fp);
+            break;
+
+        case 4:
+            printf("Exiting program...\n");
+            return 0;
+
+        default:
+            printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
+
